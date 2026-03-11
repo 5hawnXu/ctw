@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctw"
+version = "2.0.0"
+description = "快速准确的代码行数统计工具，支持 24 种编程语言，提供多维度分析（代码行数、注释、空行、圈复杂度等），支持 JSON/CSV/表格输出、Git 集成、并行扫描、增量缓存"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.7"
+authors = [
+    {name = "th35tr0n9", email = "th35tr0n9@gmail.com"},
+]
+keywords = ["code", "counter", "lines", "solidity", "move", "statistics", "loc"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "prettytable",
+]
+
+[project.optional-dependencies]
+rich = ["rich"]
+chardet = ["chardet"]
+all = ["rich", "chardet"]
+dev = ["pytest", "pytest-cov", "rich", "chardet"]
+
+[project.urls]
+Homepage = "https://github.com/th35tr0n9/ctw"
+Repository = "https://github.com/th35tr0n9/ctw"
+Issues = "https://github.com/th35tr0n9/ctw/issues"
+
+[project.scripts]
+ctw = "ctw.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.setuptools.packages.find]
+include = ["ctw*"]
